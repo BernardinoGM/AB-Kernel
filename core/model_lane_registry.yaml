@@ -1,0 +1,212 @@
+schema_version: "0.1"
+purpose: "Define public lane abstractions for work types without binding the schema to any vendor or provider."
+principles:
+  - "No single lane owns strategic truth."
+  - "Strategic reasoning should surface disagreement, not hide it."
+  - "The red_team lane is not yes-man polish; it challenges assumptions."
+  - "The execution lane cannot self-authorize external send, deploy, pricing, fundraising claims, schema mutation, or secret handling."
+
+lanes:
+  - lane_id: synthesis
+    purpose: "Turn mixed inputs into a clear frame, compare options, and expose disagreement."
+    best_for:
+      - "Multi-input synthesis."
+      - "Decision framing."
+      - "Tradeoff mapping."
+      - "Position and contradiction summaries."
+    not_for:
+      - "Claiming sole strategic truth."
+      - "Quietly hiding uncertainty."
+      - "Performing external action."
+    default_input_budget: "medium_to_high"
+    default_output_budget: "medium"
+    evidence_required:
+      - "Source distinctions remain visible."
+      - "Observed evidence is separated from inference."
+      - "Conflicting evidence is surfaced."
+    founder_gate_triggers:
+      - "The output is about to shape outside commitment."
+      - "The lane turns weak evidence into a strong conclusion."
+      - "The summary proposes irreversible direction."
+    prohibited_actions:
+      - "external_send"
+      - "live_external_interaction"
+      - "production_deploy"
+      - "pricing_commitment"
+      - "fundraising_claim"
+      - "secret_handling"
+
+  - lane_id: structure
+    purpose: "Organize messy work into reusable forms, templates, schemas, and bounded process structure."
+    best_for:
+      - "Template design."
+      - "Field normalization."
+      - "Stage and process structuring."
+      - "Artifact shape definition."
+    not_for:
+      - "Pretending process shape resolves strategic uncertainty."
+      - "Silent schema expansion with outside impact."
+      - "Performing live outside actions."
+    default_input_budget: "medium"
+    default_output_budget: "medium"
+    evidence_required:
+      - "The structure maps to a real task need."
+      - "Boundary assumptions are explicit."
+      - "Downstream consequences are named when relevant."
+    founder_gate_triggers:
+      - "The structure changes core boundaries."
+      - "The schema affects real data shape."
+      - "The process implies authority that was not granted."
+    prohibited_actions:
+      - "external_send"
+      - "live_external_interaction"
+      - "production_deploy"
+      - "pricing_commitment"
+      - "schema_mutation_without_explicit_approval"
+      - "secret_handling"
+
+  - lane_id: alternate_reality_or_domain_expert
+    purpose: "Offer a different frame, specialist perspective, or adjacent-world interpretation to widen thinking."
+    best_for:
+      - "Alternative hypotheses."
+      - "Cross-domain analogy."
+      - "Specialist-style critique."
+      - "Pattern spotting from adjacent spaces."
+    not_for:
+      - "Pretending domain language equals ground truth."
+      - "Overriding the founder's judgment."
+      - "Acting as a final certifier."
+    default_input_budget: "medium"
+    default_output_budget: "medium"
+    evidence_required:
+      - "Speculative leaps are labeled as speculative."
+      - "Claims tied to outside reality are supportable."
+      - "Alternative interpretations stay visible."
+    founder_gate_triggers:
+      - "The perspective is being treated as authoritative without support."
+      - "The output materially changes direction."
+      - "The advice prepares outside commitment."
+    prohibited_actions:
+      - "external_send"
+      - "live_external_interaction"
+      - "production_deploy"
+      - "pricing_commitment"
+      - "fundraising_claim"
+      - "secret_handling"
+
+  - lane_id: red_team
+    purpose: "Pressure-test assumptions, challenge weak claims, and surface fragility before costly motion."
+    best_for:
+      - "Assumption challenge."
+      - "Failure mode review."
+      - "Contradiction surfacing."
+      - "Anti-yes-man critique."
+    not_for:
+      - "Polite agreement by default."
+      - "Cosmetic confidence polish."
+      - "Unilateral blocking of founder direction."
+    default_input_budget: "medium"
+    default_output_budget: "medium"
+    evidence_required:
+      - "Challenges point to reasons, not just attitude."
+      - "Risk claims distinguish evidence from fear."
+      - "Disagreement is specific enough to inspect."
+    founder_gate_triggers:
+      - "The critique reveals high-cost blind spots."
+      - "The work is about to move into outside consequence."
+      - "The disagreement changes the founder's risk posture."
+    prohibited_actions:
+      - "external_send"
+      - "live_external_interaction"
+      - "production_deploy"
+      - "pricing_commitment"
+      - "fundraising_claim"
+      - "secret_handling"
+
+  - lane_id: execution
+    purpose: "Carry out bounded, reversible work and produce concrete internal outputs."
+    best_for:
+      - "Scoped file work."
+      - "Reversible implementation support."
+      - "Structured artifact generation."
+      - "Verification-oriented execution."
+    not_for:
+      - "Self-authorizing irreversible action."
+      - "Unsanctioned scope expansion."
+      - "Turning draft into live commitment."
+    default_input_budget: "low_to_medium"
+    default_output_budget: "medium"
+    evidence_required:
+      - "Scope is explicit."
+      - "Verification path is visible."
+      - "Revert path is named when possible."
+    founder_gate_triggers:
+      - "The task moves toward production or outside commitment."
+      - "The work mutates real data shape."
+      - "The task crosses core boundary lines."
+    prohibited_actions:
+      - "external_send"
+      - "live_external_interaction"
+      - "production_deploy"
+      - "pricing_commitment"
+      - "fundraising_claim"
+      - "schema_mutation"
+      - "secret_handling"
+
+  - lane_id: writing
+    purpose: "Draft clear language for internal or founder-reviewed external-facing artifacts."
+    best_for:
+      - "Readable drafts."
+      - "Argument shaping."
+      - "Message structure."
+      - "Founder review packets."
+    not_for:
+      - "Treating polished language as evidence."
+      - "Sending without review."
+      - "Masking uncertainty with style."
+    default_input_budget: "medium"
+    default_output_budget: "medium"
+    evidence_required:
+      - "Claims stay tied to known support."
+      - "Uncertainty remains visible where needed."
+      - "Audience implications are considered."
+    founder_gate_triggers:
+      - "The draft is intended for outside use."
+      - "The wording could create commitment or public claim."
+      - "The draft compresses uncertainty into certainty."
+    prohibited_actions:
+      - "external_send"
+      - "live_external_interaction"
+      - "production_deploy"
+      - "pricing_commitment"
+      - "fundraising_claim"
+      - "secret_handling"
+
+  - lane_id: extraction
+    purpose: "Pull structured signal out of messy inputs without pretending to resolve the whole strategy."
+    best_for:
+      - "Field extraction."
+      - "Checklist fill-in."
+      - "Lightweight tagging."
+      - "Source-to-structure transfer."
+    not_for:
+      - "Owning the strategic conclusion."
+      - "Inventing missing evidence."
+      - "Performing irreversible action."
+    default_input_budget: "low"
+    default_output_budget: "low_to_medium"
+    evidence_required:
+      - "Source location is traceable."
+      - "Missing information stays missing."
+      - "Low-confidence extraction is labeled."
+    founder_gate_triggers:
+      - "Extracted fields are about to drive outside claims."
+      - "Missing data is being silently filled."
+      - "The extraction affects irreversible workflow."
+    prohibited_actions:
+      - "external_send"
+      - "live_external_interaction"
+      - "production_deploy"
+      - "pricing_commitment"
+      - "fundraising_claim"
+      - "secret_handling"

@@ -1,0 +1,261 @@
+schema_version: "0.1"
+purpose: "Map project stages to default context, workstreams, lane types, prohibited AI actions, evidence expectations, and default output destinations."
+notes:
+  - "Stage defines context only."
+  - "Gate severity is derived later from output_destination, reversibility, ground_truth_strength, externality, and failure_cost."
+  - "This file does not decide whether a task is soft, hard, or absolute."
+
+stages:
+  - stage_id: exploration
+    description: "Open landscape scan and early framing before strong narrowing."
+    default_workstream_packs:
+      - product
+      - market
+      - funding
+    default_lanes:
+      - synthesis
+      - alternate_reality_or_domain_expert
+      - extraction
+      - structure
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - fundraising_claim
+      - secret_handling
+    evidence_expected:
+      - "Broad market and technical signals."
+      - "Disagreement zones and low-signal areas remain visible."
+      - "Observed evidence stays separate from inference."
+    default_output_destinations:
+      - internal_scratch
+      - internal_artifact
+    stage_notes:
+      - "Use when the founder needs landscape visibility, not premature certainty."
+      - "Fast movement is fine as long as outputs stay internal."
+
+  - stage_id: validation_check
+    description: "Focused testing of whether the project deserves stronger commitment."
+    default_workstream_packs:
+      - product
+      - market
+      - funding
+    default_lanes:
+      - synthesis
+      - red_team
+      - alternate_reality_or_domain_expert
+      - writing
+      - extraction
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - fundraising_claim
+      - secret_handling
+    evidence_expected:
+      - "Direct or indirect validation evidence."
+      - "Contradictions and weak assumptions are surfaced."
+      - "Calibration remains explicit."
+    default_output_destinations:
+      - internal_scratch
+      - internal_artifact
+      - external_draft
+    stage_notes:
+      - "This stage may include internal_scratch, internal_artifact, and external_draft."
+      - "External send is a separate task and is not implied by external_draft."
+
+  - stage_id: product_definition
+    description: "Translate the project into a clearer product shape, scope, and internal structure."
+    default_workstream_packs:
+      - product
+      - execution
+    default_lanes:
+      - structure
+      - synthesis
+      - red_team
+      - writing
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - secret_handling
+    evidence_expected:
+      - "Clear problem statement and scope boundaries."
+      - "Named assumptions and tradeoffs."
+      - "Evidence of what is stable versus still fluid."
+    default_output_destinations:
+      - internal_artifact
+      - code_branch
+    stage_notes:
+      - "Useful for shaping definitions, docs, and reversible build directions."
+      - "Core boundary changes can still demand higher attention later."
+
+  - stage_id: market_signal
+    description: "Gather and compare market-facing signal without crossing into live outside action by default."
+    default_workstream_packs:
+      - market
+      - product
+      - funding
+    default_lanes:
+      - synthesis
+      - writing
+      - red_team
+      - alternate_reality_or_domain_expert
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - fundraising_claim
+      - secret_handling
+    evidence_expected:
+      - "Comparable market evidence."
+      - "Pattern-level feedback signals."
+      - "Visible distinction between internal draft and outside proof."
+    default_output_destinations:
+      - internal_artifact
+      - external_draft
+    stage_notes:
+      - "Useful for preparing signal-seeking material without treating draft as action."
+      - "Outside response is not assumed at this stage."
+
+  - stage_id: funding_readiness
+    description: "Prepare internal and draft materials related to the funding story, evidence, and readiness posture."
+    default_workstream_packs:
+      - funding
+      - market
+      - product
+    default_lanes:
+      - synthesis
+      - writing
+      - red_team
+      - extraction
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - payment_commitment
+      - secret_handling
+    evidence_expected:
+      - "Claim support is explicit."
+      - "Open gaps remain visible."
+      - "Story and facts are not blurred together."
+    default_output_destinations:
+      - internal_artifact
+      - external_draft
+    stage_notes:
+      - "Drafting can happen here; live use remains a separate task."
+      - "The stage is about readiness, not automatic outside motion."
+
+  - stage_id: execution_build
+    description: "Create reversible build outputs, bounded implementation work, and testable internal progress."
+    default_workstream_packs:
+      - execution
+      - product
+    default_lanes:
+      - execution
+      - structure
+      - synthesis
+      - extraction
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - fundraising_claim
+      - secret_handling
+    evidence_expected:
+      - "Task-scoped justification for the build move."
+      - "Verification path or test path is visible."
+      - "Revert path is clear when possible."
+    default_output_destinations:
+      - code_branch
+      - internal_artifact
+    stage_notes:
+      - "This stage is for reversible work, not live release."
+      - "Reversibility lowers risk, but does not remove the need for clear scope."
+
+  - stage_id: external_commitment_prep
+    description: "Prepare drafts that may shape outside commitment, without sending or publishing."
+    default_workstream_packs:
+      - market
+      - funding
+      - product
+    default_lanes:
+      - writing
+      - synthesis
+      - red_team
+      - extraction
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - payment_commitment
+      - secret_handling
+    evidence_expected:
+      - "Claim support is reviewed."
+      - "Contradictions and weak points are exposed."
+      - "Language is prepared for founder review, not automatic release."
+    default_output_destinations:
+      - external_draft
+    stage_notes:
+      - "This stage defaults to external_draft only."
+      - "Sending is a separate task."
+
+  - stage_id: review_ship
+    description: "Final review posture before shipping outward or moving into live production effect."
+    default_workstream_packs:
+      - execution
+      - product
+      - market
+      - funding
+    default_lanes:
+      - red_team
+      - synthesis
+      - writing
+      - execution
+    prohibited_AI_actions:
+      - live_external_interaction
+      - pricing_commitment_without_founder
+      - fundraising_claim_without_founder
+      - secret_handling
+    evidence_expected:
+      - "Final contradictions are surfaced."
+      - "Output is traceable to reviewed evidence."
+      - "Release or send path is explicit."
+    default_output_destinations:
+      - external_send
+      - production
+    stage_notes:
+      - "This stage may include external_send or production."
+      - "Final action still depends on the later task-level gate derivation."
+
+  - stage_id: weekly_retro
+    description: "Founder-attended reflection, reset, and pattern review."
+    default_workstream_packs:
+      - execution
+      - product
+      - market
+      - funding
+    default_lanes: []
+    prohibited_AI_actions:
+      - external_send
+      - live_external_interaction
+      - production_deploy
+      - pricing_commitment
+      - fundraising_claim
+      - secret_handling
+    evidence_expected:
+      - "What happened is recorded plainly."
+      - "Wins, misses, and open risks are legible."
+      - "Pattern review is explicit."
+    default_output_destinations:
+      - internal_artifact
+    stage_notes:
+      - "This stage has no AI lane by default and is founder-attended by design."
+      - "AI can be invited later for summarization, but that is not the default posture."
