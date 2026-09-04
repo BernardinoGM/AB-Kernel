@@ -27,6 +27,13 @@ Founder execution kernel for AI-assisted commercialization work: reality calibra
 | `examples/streamcheck/` | A complete synthetic walkthrough of the protocol in action | `examples/streamcheck/week_01_execution_plan.md` |
 | `docs/` | Philosophy, founder-held gates, adoption guidance, anti-patterns, and borrowed-pattern notes | `docs/how_to_adopt.md` |
 
+Reusable founder-led outreach is governed by:
+
+- `packs/market/founder_outreach_workflow.md`
+- `core/outreach_learning_ledger_template.md`
+
+The outreach layer treats external messages as founder-gated commercial actions and converts drafts, sends, replies, and non-replies into cumulative learning rather than disposable correspondence.
+
 ## The Problem
 
 AI can generate work fast, but founders still need to know:
@@ -77,13 +84,15 @@ See `examples/streamcheck/` for a complete worked example showing the protocol e
 7. Write bounded tasks with `core/atomic_task_template.md`.
 8. Trace execution with `core/execution_checkpoint_template.md`.
 9. Use the logs/templates layer in `core/decision_log_template.md`, `core/risk_log_template.md`, and `core/artifact_registry_template.md`.
-10. Study the full synthetic flow in `examples/streamcheck/`.
+10. For external founder outreach, use `packs/market/founder_outreach_workflow.md` and keep a project-specific ledger based on `core/outreach_learning_ledger_template.md`.
+11. Study the full synthetic flow in `examples/streamcheck/`.
 
 The logs/templates layer means:
 
 - `core/decision_log_template.md`
 - `core/risk_log_template.md`
 - `core/artifact_registry_template.md`
+- `core/outreach_learning_ledger_template.md`
 
 ## Plain-Language Map
 
